@@ -1,8 +1,7 @@
 """
-make_charts.py — regenerate the six charts used in transaction-costs.md.
+make_charts.py — regenerate the six charts used in RESEARCH_SUMMARY.md.
 
-Writes to assets/images/research/transaction-costs/ so the folder can be copied straight into a
-site. Filenames are fixed, because the markdown references them by name.
+Writes to figures/. Filenames are fixed, because the markdown references them by name.
 
 Run:  python make_charts.py
 """
@@ -18,7 +17,7 @@ mpl.use("Agg")
 import cost_model as cm
 
 HERE = Path(__file__).parent
-OUT = HERE / "assets" / "images" / "research" / "transaction-costs"
+OUT = HERE / "figures"
 
 BLUE, VERM, GREEN, AMBER = "#0072B2", "#D55E00", "#009E73", "#E69F00"
 INK, MUTED = "#1a1d21", "#8a9199"
@@ -91,18 +90,7 @@ def main():
     ax.axvspan(-0.5, 0.5, color=GREEN, alpha=0.12, zorder=0)
     ax.annotate("EDGE calibrates\nthe model here", (0, 104), ha="center",
                 fontsize=9, color=GREEN, fontweight="600")
-
-    ax2 = ax.twinx()
-    ax2.plot(x, b.edge_resolving, lw=2.4, color=GREEN, marker="s", ms=5.5,
-             label="is it still resolving liquidity?")
-    ax2.axhline(0, color=MUTED, lw=1, ls=":")
-    ax2.set_ylabel("correlation with liquidity, within bucket", color=GREEN, fontsize=9)
-    ax2.tick_params(axis="y", labelcolor=GREEN, labelsize=9)
-    ax2.set_ylim(-0.6, 0.32); ax2.spines["top"].set_visible(False)
-    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
-    ax.legend(h1 + h2, l1 + l2, loc="upper center", fontsize=9)
-    # the green line crossing zero makes the point; an inline label here collides with the bars,
-    # so the explanation lives in the prose beneath the figure instead.
+    ax.legend(loc="upper right")
     save(fig, "02-edge-resolution-limit.png")
 
     # ── 03 · the calibrated curve ──────────────────────────────────────────────
