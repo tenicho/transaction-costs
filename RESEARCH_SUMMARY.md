@@ -182,3 +182,9 @@ stocks apart.
    estimator develops a floor around ~40 bp for small true spreads, and compression toward that
    floor would produce exactly this pattern. Conservative direction (overcharging, not under),
    but worth remembering.
+
+---
+
+## Code Repository
+
+[View on GitHub →](https://github.com/tenicho/transaction-costs)
